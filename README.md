@@ -9,7 +9,7 @@
 ## 구성
 
 - `index.html`: 페이지 전체(HTML, CSS, JS 한 파일)
-- `assets/fonts/`: Chart-play, Penelope 서체
+- `assets/fonts/`: Chart-play, ITC Avant Garde 서체
 - `assets/images/hero.jpg`: 상단 이미지
 
 빌드 과정이 없는 정적 사이트입니다. `index.html`을 브라우저로 열면 바로 동작합니다.
