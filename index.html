@@ -18,6 +18,14 @@
          url('assets/fonts/Penelope-Regular.otf') format('opentype');
   }
 
+  @font-face {
+    font-family: 'Chart-play';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/Chart-play-Regular.otf') format('opentype');
+  }
+
   :root {
     --bg: #ffffff;
     --specimen-bg: #f2f2f2;
@@ -29,6 +37,13 @@
     --content-max: 1920px;
     --side-margin: 80px;
     --placeholder: #bebdbd;
+    /* ticker band: line-box height and tan(6.69deg) tilt */
+    --ticker-size: 34px;
+    --ticker-tan: 0.11729;
+    /* right inset of .to-top; % resolves against main's width where used */
+    --to-top-right: max(var(--side-margin), calc((100% - var(--content-max)) / 2 + var(--side-margin)));
+    /* horizontal offset from page centre to the arrow's left edge (arrow 31.6px + 10px padding) */
+    --arrow-offset: calc(50% - var(--to-top-right) - 41.6px);
   }
 
   * { box-sizing: border-box; }
@@ -77,7 +92,7 @@
 
   .site-title {
     font-family: 'Penelope', 'Pretendard', sans-serif;
-    font-size: 32px;
+    font-size: 40px;
     font-weight: 400;
     letter-spacing: 0.01em;
     color: var(--ink);
@@ -86,50 +101,43 @@
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 44px;
+    gap: 54px;
   }
 
   .site-nav span {
     font-family: 'Quicksand', 'Pretendard', sans-serif;
     font-weight: 500;
-    font-size: 18px;
+    font-size: 21px;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .corner-mark {
-    position: fixed;
-    top: 20px;
-    width: 10px;
-    height: 10px;
-    background: var(--ink);
-    z-index: 61;
+  .site-nav span.nav-penelope {
+    font-family: 'Penelope', 'Pretendard', sans-serif;
+    font-weight: 400;
   }
 
-  .corner-mark.left { left: 20px; }
-  .corner-mark.right { right: 20px; }
-
-  .spine-mark {
-    position: fixed;
-    top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 10px;
-    height: 10px;
-    background: var(--ink);
-    z-index: 61;
-  }
-
-  .spine-line {
+  .top-bar {
     position: fixed;
     top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 1px;
-    background: var(--ink);
-    opacity: 0.15;
-    z-index: 1;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    display: block;
+    z-index: 61;
+    pointer-events: none;
+  }
+
+  .top-bar-post {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 95px;
+    background: #000;
+    z-index: 61;
+    pointer-events: none;
   }
 
   /* ---- shared page container ---- */
@@ -158,19 +166,31 @@
     padding-bottom: 72px;
   }
 
-  .hero-graphic {
+  /* 18px .page gap - 8px = 10px above the hero image */
+  .hero-label {
     width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: -8px;
+  }
+
+  /* 10px wider than the content column, grown evenly on both sides */
+  .hero-graphic {
+    width: calc(100% + 10px);
+    margin: 0 -5px;
     height: auto;
     display: block;
   }
 
   .hero-description {
-    margin-top: 36px;
-    max-width: 900px;
+    /* 18px .page gap + 10px = 28px below the hero image */
+    margin-top: 10px;
+    max-width: calc(100vw * 4.3 / 6);
     text-align: left;
+    word-break: keep-all;
     font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
+    font-weight: 400;
+    font-size: 20px;
     line-height: 1.55;
     color: var(--ink);
   }
@@ -179,12 +199,13 @@
 
   .specimen-section {
     padding-top: 40px;
-    padding-bottom: 60px;
+    padding-bottom: 10px;
   }
 
   .specimen {
     background: var(--specimen-bg);
-    padding: 60px calc(var(--side-margin) - 10px);
+    /* bottom: 60px below the last line of the specimen text */
+    padding: 60px calc(var(--side-margin) - 10px) 60px;
     border-radius: 20px;
   }
 
@@ -197,9 +218,9 @@
   }
 
   .specimen-label {
-    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-weight: 500;
-    font-size: 20px;
+    font-family: 'Penelope', 'Pretendard', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
     color: var(--ink);
   }
 
@@ -210,17 +231,17 @@
   }
 
   .size-control-label {
-    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-weight: 500;
-    font-size: 20px;
+    font-family: 'Penelope', 'Pretendard', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
     color: var(--ink);
     white-space: nowrap;
   }
 
   .size-value {
-    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-weight: 500;
-    font-size: 20px;
+    font-family: 'Penelope', 'Pretendard', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
     font-variant-numeric: tabular-nums;
     min-width: 36px;
     color: var(--ink);
@@ -236,27 +257,27 @@
   }
 
   input[type="range"]::-webkit-slider-runnable-track {
-    height: 2px;
+    height: 2.5px;
     background: var(--ink);
   }
 
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     background: var(--ink);
-    margin-top: -9px;
+    margin-top: -8.25px;
     cursor: pointer;
   }
 
   input[type="range"]::-moz-range-track {
-    height: 2px;
+    height: 2.5px;
     background: var(--ink);
   }
 
   input[type="range"]::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     border: none;
     border-radius: 0;
     background: var(--ink);
@@ -270,8 +291,8 @@
   }
 
   .reset-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border: none;
     background: none;
     display: flex;
@@ -283,8 +304,8 @@
   }
 
   .reset-btn svg {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     display: block;
   }
 
@@ -292,16 +313,15 @@
     fill: var(--accent);
   }
 
+  /* fixed window (height set in JS): the default sentence at 75px fills it,
+     smaller sizes let more of the full text flow in, up to 3 columns at the minimum */
   .text-viewport {
-    height: 58vh;
-    min-height: 300px;
-    max-height: 680px;
     overflow: hidden;
     margin-top: 60px;
   }
 
   .editable-text {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    font-family: 'Chart-play', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     font-weight: 400;
     line-height: 1.32;
     letter-spacing: -0.01em;
@@ -310,19 +330,12 @@
     word-break: keep-all;
     color: var(--ink);
     height: 100%;
-    column-width: 22em;
     column-gap: 48px;
+    column-fill: auto;
   }
 
   .editable-text:empty::before {
     content: attr(data-placeholder);
-    color: var(--muted);
-  }
-
-  .hint {
-    margin-top: 16px;
-    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-size: 14px;
     color: var(--muted);
   }
 
@@ -344,35 +357,6 @@
     text-align: center;
   }
 
-  /* ---- section divider ---- */
-
-  .section-divider {
-    width: 100%;
-    max-width: var(--content-max);
-    padding: 0 var(--side-margin);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 12px 0;
-  }
-
-  .section-divider::before,
-  .section-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--ink);
-    opacity: 0.15;
-  }
-
-  .section-divider-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--ink);
-    opacity: 0.5;
-    flex-shrink: 0;
-  }
-
   /* ---- research section ---- */
 
   .research-section {
@@ -390,10 +374,12 @@
 
   .research-copy {
     font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
+    font-weight: 400;
+    font-size: 20px;
     line-height: 1.65;
     color: var(--ink);
+    max-width: calc(100vw * 4.3 / 6);
+    word-break: keep-all;
   }
 
   .research-visual {
@@ -438,22 +424,60 @@
 
   .section-body {
     font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
+    font-weight: 400;
+    font-size: 20px;
     line-height: 1.65;
     color: var(--ink);
-    max-width: 900px;
+    max-width: calc(100vw * 4.3 / 6);
+    word-break: keep-all;
+  }
+
+  /* font description with the share link flush to the specimen box's right edge */
+  .font-copy-row {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .font-share-link {
+    flex-shrink: 0;
+    margin-top: 1em; /* lines up with the paragraph's first line */
+    margin-right: 3px;
+    white-space: nowrap;
+    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .font-share-link:hover {
+    color: #800020; /* burgundy */
+  }
+
+  .font-share-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 
   /* ---- ticker ---- */
 
+  /* The band is tilted, so where it sits under the arrow depends on page width.
+     Band top at x = 85px - half band + (x - centre) * tan; the negative margin
+     pulls the box up so that point lands right below .to-top (10px under the arrow). */
   .ticker-wrap {
     width: 100%;
     height: 170px;
-    overflow-x: hidden;
+    /* clip (not hidden) so the box never becomes vertically scrollable */
+    overflow-x: clip;
     overflow-y: visible;
     position: relative;
-    margin-top: 24px;
+    margin-top: calc(-1 * (85px - var(--ticker-size) * 0.5034 + var(--arrow-offset) * var(--ticker-tan)));
+    /* room for the low right end of the band above the footer */
+    margin-bottom: max(0px, calc(var(--ticker-size) * 0.5034 + 50% * var(--ticker-tan) - 50px));
   }
 
   .ticker-rotate {
@@ -474,7 +498,8 @@
 
   .ticker-track span {
     font-family: 'Penelope', 'Pretendard', sans-serif;
-    font-size: 34px;
+    font-size: var(--ticker-size);
+    line-height: 1;
     white-space: nowrap;
     padding-right: 24px;
   }
@@ -503,30 +528,46 @@
 
   .site-footer p {
     margin: 0;
-    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+    font-family: 'Penelope', 'Pretendard', sans-serif;
     font-size: 13px;
     line-height: 1.6;
     color: var(--muted);
+  }
+
+  /* full-bleed bar at the very bottom of the page, stretched like .top-bar */
+  .footer-bar {
+    width: 100%;
+    height: 6px;
+    display: block;
   }
 
   .site-footer .credits {
     text-align: right;
   }
 
+  /* the button is only the arrow plus 10px on every side, aligned right */
   .to-top {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 24px 0 8px;
+    align-self: flex-end;
+    /* keeps the band's high left end where it sat before the button moved above it */
+    margin: calc(94.2px - var(--ticker-size) * 0.5034 + var(--arrow-offset) * var(--ticker-tan)) var(--to-top-right) 0 0;
+    padding: 10px;
     border: none;
     background: none;
     cursor: pointer;
+    /* the tilted ticker passes just under this spot; keep the arrow above it */
+    position: relative;
+    z-index: 2;
   }
 
+  .to-top:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* viewBox cropped to the arrow, same 0.64 scale as the old 64px icon */
   .to-top svg {
-    width: 64px;
-    height: 64px;
+    width: 31.6px;
+    height: 44.8px;
     display: block;
     transition: opacity 0.15s ease;
   }
@@ -536,17 +577,18 @@
   }
 
   @media (max-width: 640px) {
-    .site-title { font-size: 24px; }
-    .site-nav { gap: 20px; }
-    .site-nav span { font-size: 14px; }
-    .hero-description { font-size: 22px; }
-    .specimen { padding: 32px var(--side-margin); }
-    .specimen-label, .size-control-label, .size-value { font-size: 18px; }
-    .text-viewport { height: 50vh; margin-top: 32px; }
-    .research-copy, .section-body { font-size: 16px; }
+    .site-title { font-size: 32px; }
+    .site-nav { gap: 30px; }
+    .site-nav span { font-size: 17px; }
+    .hero-description { font-size: 20px; }
+    .specimen { padding: 32px var(--side-margin) 60px; }
+    .font-copy-row { flex-direction: column; gap: 18px; }
+    .font-share-link { margin-top: 0; }
+    .specimen-label, .size-control-label, .size-value { font-size: 22px; }
+    .text-viewport { margin-top: 32px; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .gallery-grid.two-col { grid-template-columns: 1fr; }
-    .ticker-track span { font-size: 22px; }
+    :root { --ticker-size: 22px; }
     .site-footer { flex-direction: column; }
     .site-footer .credits { text-align: left; }
   }
@@ -554,26 +596,35 @@
 </head>
 <body>
 
-<div class="corner-mark left"></div>
-<div class="corner-mark right"></div>
-<div class="spine-mark"></div>
-<div class="spine-line"></div>
+<svg class="top-bar" viewBox="0 0 1920 11" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="132.876" height="11" fill="black"/>
+  <rect x="357.425" width="132.876" height="11" fill="black"/>
+  <rect x="714.85" width="132.876" height="11" fill="black"/>
+  <rect x="1072.27" width="132.876" height="11" fill="black"/>
+  <rect x="1429.7" width="132.876" height="11" fill="black"/>
+  <rect x="1787.12" width="132.876" height="11" fill="black"/>
+</svg>
+<div class="top-bar-post" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-title">PLAY-RULEZ</div>
     <nav class="site-nav">
-      <span>Chess</span>
-      <span>Omok</span>
-      <span>Board Game</span>
+      <span class="nav-penelope">GRAPHIC DESIGN</span>
+      <span class="nav-penelope">TYPE DESIGN</span>
+      <span class="nav-penelope">SOUND DESIGN</span>
     </nav>
   </div>
 </header>
 
 <main>
   <section class="hero page">
-    <img class="hero-graphic" src="assets/images/상단이미지.png" alt="Play-Rulez 그래픽 오브젝트" />
-    <p class="hero-description">Play-Rulez는 놀이 데이터를 활용한 그래픽 실험 프로젝트이다. Play-Rulez는 놀이의 규칙을 실행하겠다는 의미이기도 하며 동시에 모든 것을 놀이로 접근하겠다는 선언이기도 하다. 놀이의 움직임과 규칙을 데이터로 기록하고 이를 시각화하는 과정에서 만들어진 그래픽을 활용해 상상력을 자극하는 시각적 경험을 제시한다.</p>
+    <svg class="hero-label" viewBox="0 0 1725 67" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview">
+      <path d="M11.88 51.48C5.82 51.48 0.9 46.56 0.9 40.5C0.9 34.47 5.82 29.52 11.88 29.52C17.91 29.52 22.83 34.47 22.83 40.5C22.83 46.56 17.91 51.48 11.88 51.48ZM11.88 49.08C16.56 49.08 20.43 45.21 20.43 40.5C20.43 35.79 16.56 31.92 11.88 31.92C7.17 31.92 3.3 35.79 3.3 40.5C3.3 45.21 7.17 49.08 11.88 49.08ZM27.5944 51L23.9344 30H26.3344L29.1244 45.99C29.2744 46.86 29.9944 46.86 30.1444 45.99L32.9344 30H35.3344L31.6744 51H27.5944ZM47.8683 30V32.4H42.1383C40.9683 32.4 40.3383 33.03 40.3383 34.2C40.3383 35.37 40.9683 36 42.1383 36H47.8683V38.4H42.1383C40.9683 38.4 40.3383 39.03 40.3383 40.2V46.83C40.3383 48 40.9683 48.63 42.1383 48.63H47.8683V51H37.9383V30H47.8683ZM56.9273 43.53C56.4773 42.6 55.7873 42.21 54.7973 42.21H52.8773V51H50.4773V30H55.9973C59.1773 30 61.8773 32.64 61.8773 36C61.8773 38.34 60.5273 40.47 58.6073 41.52L63.2573 51H60.5873L56.9273 43.53ZM52.8773 38.01C52.8773 39.18 53.5073 39.81 54.6773 39.81H55.9973C58.0973 39.72 59.4773 37.98 59.4773 35.97C59.4773 34.38 58.5773 33.06 57.1673 32.58C56.8073 32.46 56.4173 32.4 55.9973 32.4H54.6773C53.5073 32.4 52.8773 33.03 52.8773 34.2V38.01ZM67.4381 51L63.7781 30H66.1781L68.9681 45.99C69.1181 46.86 69.8381 46.86 69.9881 45.99L72.7781 30H75.1781L71.5181 51H67.4381ZM77.782 51V30H80.182V51H77.782ZM92.8976 30V32.4H87.1676C85.9976 32.4 85.3676 33.03 85.3676 34.2C85.3676 35.37 85.9976 36 87.1676 36H92.8976V38.4H87.1676C85.9976 38.4 85.3676 39.03 85.3676 40.2V46.83C85.3676 48 85.9976 48.63 87.1676 48.63H92.8976V51H82.9676V30H92.8976ZM98.8666 51L95.2066 30H97.6066L100.397 45.99C100.547 46.86 101.267 46.86 101.417 45.99L104.207 30H107.027L109.817 45.99C109.967 46.86 110.687 46.86 110.837 45.99L113.627 30H116.027L112.367 51H108.287L105.617 35.67L102.947 51H98.8666Z" fill="black" stroke-width="0.06" stroke="black"/>
+      <path d="M2 1L1725 0.999849" stroke-width="2" stroke="black"/>
+    </svg>
+    <img class="hero-graphic" src="assets/images/hero.jpg" alt="Play-Rulez 그래픽 오브젝트" />
+    <p class="hero-description">Play-Rulez는 놀이의 행위 데이터를 활용한 그래픽 실험 프로젝트이다. 일상 속 즐겨 하는 놀이에서 디자인 창작 가능성을 포착하고 여러 매체로 확장한다. 체스, 오목, 보드게임 놀이의 규칙과 우연성, 선택, 상호작용 등의 요소를 시각화 규칙으로 활용하여 흥미로운 그래픽을 창조한다. 이렇게 제작된 그래픽과 타입 디자인, 사운드는 분야를 넘나들며 놀이가 새로운 매체로 재해석되는 경험을 하게 한다.</p>
   </section>
 
   <section class="research-section page">
@@ -602,16 +653,14 @@
     </div>
   </section>
 
-  <div class="section-divider"><span class="section-divider-dot"></span></div>
-
   <section class="specimen-section page">
     <div class="specimen">
       <div class="specimen-header">
-        <div class="specimen-label">Pretendard Regular</div>
+        <div class="specimen-label">Chart-play Regular</div>
         <div class="size-control">
           <span class="size-control-label">Size / Layout</span>
-          <span class="size-value" id="sizeValue">40</span>
-          <input type="range" id="sizeSlider" min="14" max="160" step="1" value="40" aria-label="글자 크기 조절" />
+          <span class="size-value" id="sizeValue">75</span>
+          <input type="range" id="sizeSlider" min="14" max="160" step="1" value="75" aria-label="글자 크기 조절" />
           <button class="reset-btn" id="resetBtn" title="기본 사이즈와 텍스트로 초기화" aria-label="기본 사이즈와 텍스트로 초기화">
             <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="44" height="44" fill="black"/>
@@ -627,19 +676,17 @@
           id="editableText"
           contenteditable="true"
           spellcheck="false"
-          data-placeholder="문구를 입력해주세요"
-          style="font-size: 40px;"
-        >모든 국민은 법률이 정하는 바에 의하여 공무담임권을 가진다. 이 헌법시행 당시의 대법원장과 대법원판사가 아닌 법관은 제1항 단서의 규정에 불구하고 이 헌법에 의하여 임명된 것으로 본다. 누구든지 체포 또는 구속을 당한 때에는 즉시 변호인의 조력을 받을 권리를 가진다. 다만, 형사피고인이 스스로 변호인을 구할 수 없을 때에는 법률이 정하는 바에 의하여 국가가 변호인을 붙인다. 군인·군무원·경찰공무원 기타 법률이 정하는 자가 전투·훈련등 직무집행과 관련하여 받은 손해에 대하여는 법률이 정하는 보상외에 국가 또는 공공단체에 공무원의 직무상 불법행위로 인한 배상은 청구할 수 없다.
-
-대한민국의 영토는 한반도와 그 부속도서로 한다. 제1항의 지시를 받은 당해 행정기관은 이에 응하여야 한다. 국가는 대외무역을 육성하며, 이를 규제·조정할 수 있다. 국가는 전통문화의 계승·발전과 민족문화의 창달에 노력하여야 한다. 예비비는 총액으로 국회의 의결을 얻어야 한다. 예비비의 지출은 차기국회의 승인을 얻어야 한다. 국회는 국민의 보통·평등·직접·비밀선거에 의하여 선출된 국회의원으로 구성한다. 통신·방송의 시설기준과 신문의 기능을 보장하기 위하여 필요한 사항은 법률로 정한다. 대통령은 국무회의의 의장이 되고, 국무총리는 부의장이 된다. 계엄을 선포한 때에는 대통령은 지체없이 국회에 통고하여야 한다.</div>
+          data-placeholder="Type something"
+          lang="en"
+          style="font-size: 75px;"
+        >Play-Rulez is a graphic experimental project that utilizes data from the act of play.</div>
       </div>
     </div>
-
-    <div class="hint">텍스트를 클릭해 직접 수정할 수 있습니다. 슬라이더로 크기를 조절하면 글자가 커질수록 일부만, 작아질수록 더 많은 문장이 보입니다. 초기화 버튼을 누르면 크기와 문구가 모두 기본값으로 돌아갑니다.</div>
   </section>
 
-  <section class="copy-section page">
-    <p class="section-body">폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명<br />폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명<br />폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명<br />폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명 폰트 설명</p>
+  <section class="copy-section page font-copy-row" style="padding-top: 30px; padding-bottom: 30px;">
+    <p class="section-body">프로젝트와 동명의 «Play-rulez» 폰트 프로젝트는 그래픽 실험 과정에서 만들어진 그래픽 형태를 기반으로 제작한 실험적인 디스플레이용 폰트이며, 만들어진 그래픽 형태를 다시 시각화 규칙으로 활용해 타입을 제작한다. 이를 통해 놀이와 창조적 본능 사이의 관계를 탐구하고 익숙한 놀이가 새로운 매체로 재해석되는 경험을 하게 한다. 또한 3종의 폰트는 타입이자 동시에 데이터 시각화 그래픽으로도 기능한다.<br />Chart-play는 점 그래프로 만들어진 그래픽을 시각화 규칙으로 활용하며, Line-play는 선 표식을,<br />Dot-play는 오목의 기물 그래픽을 시각화 규칙으로 활용해 라틴 타입을 제작한다.</p>
+    <a class="font-share-link" href="https://forms.gle/mHFVLNWcBrPJMJHVA" target="_blank" rel="noopener noreferrer">폰트 나눔 링크</a>
   </section>
 
   <section class="research-section page" style="padding-top:0;">
@@ -663,7 +710,11 @@
     <p class="section-body">사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명 사운드&amp;영상 설명</p>
   </section>
 
-  <div class="section-divider"><span class="section-divider-dot"></span></div>
+  <button class="to-top" id="toTopBtn" aria-label="맨 위로 이동" title="맨 위로">
+    <svg viewBox="25.3 15 49.4 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M49.9998 15L74.6998 39.7L69.0998 45.4L61.3998 37.7C57.5998 33.9 53.9998 35.4 53.9998 40.7V85H45.9998V40.7C45.9998 35.4 42.3998 33.9 38.5998 37.7L30.8998 45.4L25.2998 39.7L49.9998 15Z" fill="black"/>
+    </svg>
+  </button>
 
   <div class="ticker-wrap">
     <div class="ticker-rotate">
@@ -674,44 +725,129 @@
     </div>
   </div>
 
-  <button class="to-top" id="toTopBtn" aria-label="맨 위로 이동" title="맨 위로">
-    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="100" height="100" fill="white"/>
-      <path d="M49.9998 15L74.6998 39.7L69.0998 45.4L61.3998 37.7C57.5998 33.9 53.9998 35.4 53.9998 40.7V85H45.9998V40.7C45.9998 35.4 42.3998 33.9 38.5998 37.7L30.8998 45.4L25.2998 39.7L49.9998 15Z" fill="black"/>
-    </svg>
-  </button>
 
   <footer class="site-footer">
-    <p>저작권 어쩌구 저작권 어쩌구 저작권 어쩌구 저작권 어쩌구 저작권 어쩌구<br />저작권 어쩌구 저작권 어쩌구 저작권 어쩌구 저작권 어쩌구 저작권 어쩌구<br />저작권 어쩌구</p>
+    <p>2026, sootechbox. All Rights Reserved.</p>
     <p class="credits">DESIGN/CONTACT. &copy;sootechbox<br />WEB PRODUCTION. &copy;dagdak</p>
   </footer>
+  <svg class="footer-bar" viewBox="0 0 1920 11" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="1920" y="11" width="132.876" height="11" transform="rotate(180 1920 11)" fill="black"/>
+    <rect x="1562.58" y="11" width="132.876" height="11" transform="rotate(180 1562.58 11)" fill="black"/>
+    <rect x="1205.15" y="11" width="132.876" height="11" transform="rotate(180 1205.15 11)" fill="black"/>
+    <rect x="847.725" y="11" width="132.876" height="11" transform="rotate(180 847.725 11)" fill="black"/>
+    <rect x="490.3" y="11" width="132.876" height="11" transform="rotate(180 490.3 11)" fill="black"/>
+    <rect x="132.875" y="11" width="132.876" height="11" transform="rotate(180 132.875 11)" fill="black"/>
+  </svg>
 </main>
 
 <script>
-  const DEFAULT_SIZE = 40;
-  const DEFAULT_TEXT = `모든 국민은 법률이 정하는 바에 의하여 공무담임권을 가진다. 이 헌법시행 당시의 대법원장과 대법원판사가 아닌 법관은 제1항 단서의 규정에 불구하고 이 헌법에 의하여 임명된 것으로 본다. 누구든지 체포 또는 구속을 당한 때에는 즉시 변호인의 조력을 받을 권리를 가진다. 다만, 형사피고인이 스스로 변호인을 구할 수 없을 때에는 법률이 정하는 바에 의하여 국가가 변호인을 붙인다. 군인·군무원·경찰공무원 기타 법률이 정하는 자가 전투·훈련등 직무집행과 관련하여 받은 손해에 대하여는 법률이 정하는 보상외에 국가 또는 공공단체에 공무원의 직무상 불법행위로 인한 배상은 청구할 수 없다.
-
-대한민국의 영토는 한반도와 그 부속도서로 한다. 제1항의 지시를 받은 당해 행정기관은 이에 응하여야 한다. 국가는 대외무역을 육성하며, 이를 규제·조정할 수 있다. 국가는 전통문화의 계승·발전과 민족문화의 창달에 노력하여야 한다. 예비비는 총액으로 국회의 의결을 얻어야 한다. 예비비의 지출은 차기국회의 승인을 얻어야 한다. 국회는 국민의 보통·평등·직접·비밀선거에 의하여 선출된 국회의원으로 구성한다. 통신·방송의 시설기준과 신문의 기능을 보장하기 위하여 필요한 사항은 법률로 정한다. 대통령은 국무회의의 의장이 되고, 국무총리는 부의장이 된다. 계엄을 선포한 때에는 대통령은 지체없이 국회에 통고하여야 한다.`;
+  const DEFAULT_SIZE = 75;
+  // Full specimen text; the default/reset view shows only its first sentence.
+  const FULL_TEXT = `Play-Rulez is a graphic experimental project that utilizes data from the act of play. We capture the potential for design creation in everyday activities and expand it across various media.
+Using chess, gomoku, and board games, it creates engaging graphics by applying visualization rules to elements such as game rules, chance, choice, and interaction.
+The title Play-rulez both signifies the intention to enforce rules and a declaration to approach everything as a form of play.
+My greatest motivation in design work is joy, and I have always felt it is closely connected to play. I think it may even be connected to a creative instinct. Also, when working, I often translate the text of a piece of writing into form and image language through visualization rules, which I believe connects to this playful approach.
+Play is both a history of what humans have acted out instinctively and an activity that is regarded as trivial in modern society today. Through a playful approach, it seeks to restore the importance of leisure and creative activities that are being forgotten, offering ways to find joy in life or approach them with a lighter touch.
+The development process of Play-Rulez is as follows. First, play chess, Gomoku, and board games from 1 to 10, then record the matches using photos, videos, or game records. Because board games take longer to play and involve more complex pieces and rules than chess or omok, I recorded the gameplay and organized the match details using Google Slides.
+A total of eight graphic experiments are conducted. The first is 'object graphic,' which derives a graphic representation of the exact locations of the objects in each game without any separate visualization rules.
+The second is 'cell splitting,' which creates the randomly generated graphics by dividing the board into squares based on the number of times the player and pieces interacted with each cell. It visually shows the proportion of the use of cells while the pattern is being created.
+The third is the 'timetable,' which derives the resulting graphics by recording the distance the pieces move according to the playtime. Assign corresponding markers to each play item and use them.
+The fourth is a 'rectangular distribution chart,' which converts the number of item uses into percentages and presents the distribution of items used in each game using a rectangular graphic. Try three different layouts: count-based, horizontal, and vertical.
+The fifth is a 'pie chart,' which converts the number of uses of materials into percentages to represent the distribution of items used in each activity.
+The sixth step is 'circular iteration,' which records the number of special actions of the piece and generates a graphic by adding a circular outline for each occurrence. For the number of additions of outlines, try two methods with the same spacing per iteration.
+The seventh step is to record the number of uses of each piece using a dot graph, with the size of each dot corresponding to the number of uses. It also visually shows the proportion of usage as the graphics are created.
+The eighth step is a "line marking," where the distance and direction of the pieces are recorded to generate a line marking graphic for each move. We try three methods: in sequence, in order of use, and by reflecting order and size.`;
+  const DEFAULT_TEXT = FULL_TEXT.slice(0, 85);
 
   const slider = document.getElementById('sizeSlider');
   const sizeValue = document.getElementById('sizeValue');
   const editable = document.getElementById('editableText');
+  const viewport = editable.parentElement;
   const resetBtn = document.getElementById('resetBtn');
+  const MIN_SIZE = Number(slider.min);
+  const LINE_HEIGHT = 1.32;
+  const COLUMN_GAP = 48;
+
+  // Height of the default sentence set at the default size, at the current width.
+  let windowHeight = 0;
+  function measureWindow() {
+    const probe = editable.cloneNode(false);
+    probe.removeAttribute('id');
+    probe.removeAttribute('contenteditable');
+    Object.assign(probe.style, {
+      position: 'absolute', visibility: 'hidden', height: 'auto',
+      width: viewport.clientWidth + 'px', columnCount: 1, fontSize: DEFAULT_SIZE + 'px',
+    });
+    probe.textContent = DEFAULT_TEXT;
+    viewport.appendChild(probe);
+    windowHeight = probe.offsetHeight;
+    probe.remove();
+  }
 
   function applySize(size) {
+    size = Number(size);
     editable.style.fontSize = size + 'px';
     sizeValue.textContent = size;
     slider.value = size;
+    // whole lines only, so nothing is cut through the middle
+    const line = size * LINE_HEIGHT;
+    viewport.style.height = Math.max(1, Math.floor((windowHeight + 1) / line)) * line + 'px';
+    // exactly 3 columns at the minimum size, fewer as the type grows
+    const threeCol = (viewport.clientWidth - COLUMN_GAP * 2) / 3;
+    editable.style.columnWidth = Math.floor(threeCol * size / MIN_SIZE) - 1 + 'px';
   }
 
-  slider.addEventListener('input', () => applySize(slider.value));
+  slider.addEventListener('input', () => {
+    // leaving the default view reveals the full text (unless it was edited)
+    if (editable.textContent === DEFAULT_TEXT) editable.textContent = FULL_TEXT;
+    applySize(slider.value);
+  });
+
+  window.addEventListener('resize', () => { measureWindow(); applySize(slider.value); });
 
   resetBtn.addEventListener('click', () => {
     editable.textContent = DEFAULT_TEXT;
     applySize(DEFAULT_SIZE);
   });
 
+  // Latin-only specimen: Hangul (syllables and jamo) is rejected.
+  // IME composition can't be blocked mid-way, so composed Hangul is removed
+  // when the composition ends; direct inserts and pastes are filtered up front.
+  const HANGUL = /[ᄀ-ᇿ㄰-㆏ꥠ-꥿가-퟿]/;
+  const HANGUL_ALL = new RegExp(HANGUL.source, 'g');
+
+  function stripHangul() {
+    const sel = window.getSelection();
+    const anchor = sel.rangeCount ? sel.anchorNode : null;
+    let caretNode = null;
+    let caretOffset = 0;
+    const walker = document.createTreeWalker(editable, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const value = node.nodeValue;
+      if (!HANGUL.test(value)) continue;
+      if (node === anchor) {
+        caretNode = node;
+        caretOffset = value.slice(0, sel.anchorOffset).replace(HANGUL_ALL, '').length;
+      }
+      node.nodeValue = value.replace(HANGUL_ALL, '');
+    }
+    if (caretNode) sel.collapse(caretNode, Math.min(caretOffset, caretNode.length));
+  }
+
+  editable.addEventListener('beforeinput', (e) => {
+    if (!e.isComposing && e.data && HANGUL.test(e.data)) e.preventDefault();
+  });
+  editable.addEventListener('compositionend', () => setTimeout(stripHangul));
+  editable.addEventListener('input', (e) => { if (!e.isComposing) stripHangul(); });
+  editable.addEventListener('paste', (e) => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text.replace(HANGUL_ALL, ''));
+  });
+
+  measureWindow();
   applySize(DEFAULT_SIZE);
+  document.fonts.ready.then(() => { measureWindow(); applySize(slider.value); });
 
   document.getElementById('toTopBtn').addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
