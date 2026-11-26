@@ -377,7 +377,10 @@
   .research-visual-2 {
     /* 18px .page gap + 10px = 28px below the research copy */
     margin-top: 10px;
-    width: 100%;
+    /* 75% of the old full width, never closer than 80px to either side */
+    width: min(75%, calc(100% - 160px));
+    margin-left: auto;
+    margin-right: auto;
     height: auto;
     display: block;
   }
