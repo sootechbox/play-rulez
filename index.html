@@ -39,7 +39,7 @@
     --side-margin: 80px;
     --placeholder: #bebdbd;
     /* ticker band: line-box height and tan(6.69deg) tilt */
-    --ticker-size: 34px;
+    --ticker-size: 24px;
     --ticker-tan: 0.11729;
     /* right inset of .to-top; % resolves against main's width where used */
     --to-top-right: max(var(--side-margin), calc((100% - var(--content-max)) / 2 + var(--side-margin)));
@@ -528,6 +528,10 @@
     animation: ticker-scroll 22s linear infinite;
   }
 
+  .ticker-half {
+    display: flex;
+    flex-shrink: 0;
+  }
   .ticker-track span {
     font-family: 'ITC Avant Garde', 'Pretendard', sans-serif;
     font-size: var(--ticker-size);
@@ -620,7 +624,7 @@
     .text-viewport { margin-top: 32px; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .gallery-grid.two-col { grid-template-columns: 1fr; }
-    :root { --ticker-size: 22px; }
+    :root { --ticker-size: 15px; }
     .site-footer { flex-direction: column; }
     .site-footer .credits { text-align: left; }
   }
@@ -768,7 +772,6 @@
     <div class="ticker-rotate">
       <div class="ticker-track">
         <span>• Play-Rulez • Play graphics experiment • chess • omok • board game • Play-Rulez •</span>
-        <span>• Play-Rulez • Play graphics experiment • chess • omok • board game • Play-Rulez •</span>
       </div>
     </div>
   </div>
@@ -902,5 +905,27 @@ The eighth step is a "line marking," where the distance and direction of the pie
   });
 </script>
 
+<script>
+  // Ticker: repeat the phrase until each half covers the whole band, then
+  // duplicate that half, so the band is always full and loops seamlessly.
+  (function () {
+    const track = document.querySelector('.ticker-track');
+    if (!track) return;
+    const unit = track.querySelector('span').cloneNode(true);
+    function fill() {
+      const band = track.parentElement.offsetWidth;
+      const half = document.createElement('div');
+      half.className = 'ticker-half';
+      track.replaceChildren(half);
+      do { half.appendChild(unit.cloneNode(true)); }
+      while (half.offsetWidth < band && half.children.length < 50);
+      track.appendChild(half.cloneNode(true));
+    }
+    fill();
+    if (document.fonts) document.fonts.ready.then(fill);
+    let t;
+    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fill, 150); });
+  })();
+</script>
 </body>
 </html>
