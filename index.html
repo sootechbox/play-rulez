@@ -887,6 +887,13 @@ The eighth step is a "line marking," where the distance and direction of the pie
     // exactly 3 columns at the minimum size, fewer as the type grows
     const threeCol = (viewport.clientWidth - COLUMN_GAP * 2) / 3;
     editable.style.columnWidth = Math.floor(threeCol * size / MIN_SIZE) - 1 + 'px';
+    // at the minimum size the window grows (whole lines) until the full text fits in the 3 columns
+    if (size <= MIN_SIZE) {
+      let lines = Math.round(viewport.clientHeight / line);
+      for (let i = 0; i < 400 && editable.scrollWidth > viewport.clientWidth + 1; i++) {
+        viewport.style.height = ++lines * line + 'px';
+      }
+    }
   }
 
   slider.addEventListener('input', () => {
