@@ -616,6 +616,52 @@
     opacity: 0.6;
   }
 
+
+  /* ---- glyph set: one box per character, hover enlarges it ---- */
+  .glyph-section { padding-top: 70px; padding-bottom: 40px; }
+  .glyph-group { --box: clamp(30px, 4.6vw, 82px); --gap: calc(var(--box) * 0.11); }
+  .glyph-group + .glyph-group { margin-top: 90px; }
+  .glyph-heading {
+    margin: 0 0 40px;
+    text-align: center;
+    font-family: 'ITC Avant Garde', 'Pretendard', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .glyph-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    /* 17 boxes per line, like the reference layout; the rest centre on the next line */
+    max-width: calc(var(--box) * 17 + var(--gap) * 16);
+    margin: 0 auto;
+  }
+  .glyph-row + .glyph-row { margin-top: calc(var(--box) * 0.4); }
+  .glyph-row.punct { --box: clamp(24px, 3.4vw, 62px); max-width: none; }
+  .glyph {
+    position: relative;
+    width: var(--box);
+    height: var(--box);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--specimen-bg);
+    font-family: 'Chart-play', sans-serif;
+    font-size: calc(var(--box) * 0.5);
+    line-height: 1;
+    color: var(--ink);
+    cursor: default;
+    user-select: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .glyph:hover, .glyph:active {
+    transform: scale(2.6);
+    z-index: 5;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+
   @media (max-width: 640px) {
     .site-title { font-size: 32px; }
     .site-nav { gap: 30px; }
@@ -724,6 +770,22 @@
           style="font-size: 75px;"
         >Play-Rulez is a graphic experimental project that utilizes data from the act of play.</div>
       </div>
+    </div>
+  </section>
+
+  <section class="glyph-section page" aria-label="Chart-play 글리프">
+    <div class="glyph-group">
+      <h3 class="glyph-heading">LETTERS</h3>
+      <div class="glyph-row"><span class="glyph">A</span><span class="glyph">B</span><span class="glyph">C</span><span class="glyph">D</span><span class="glyph">E</span><span class="glyph">F</span><span class="glyph">G</span><span class="glyph">H</span><span class="glyph">I</span><span class="glyph">J</span><span class="glyph">K</span><span class="glyph">L</span><span class="glyph">M</span><span class="glyph">N</span><span class="glyph">O</span><span class="glyph">P</span><span class="glyph">Q</span><span class="glyph">R</span><span class="glyph">S</span><span class="glyph">T</span><span class="glyph">U</span><span class="glyph">V</span><span class="glyph">W</span><span class="glyph">X</span><span class="glyph">Y</span><span class="glyph">Z</span></div>
+      <div class="glyph-row"><span class="glyph">a</span><span class="glyph">b</span><span class="glyph">c</span><span class="glyph">d</span><span class="glyph">e</span><span class="glyph">f</span><span class="glyph">g</span><span class="glyph">h</span><span class="glyph">i</span><span class="glyph">j</span><span class="glyph">k</span><span class="glyph">l</span><span class="glyph">m</span><span class="glyph">n</span><span class="glyph">o</span><span class="glyph">p</span><span class="glyph">q</span><span class="glyph">r</span><span class="glyph">s</span><span class="glyph">t</span><span class="glyph">u</span><span class="glyph">v</span><span class="glyph">w</span><span class="glyph">x</span><span class="glyph">y</span><span class="glyph">z</span></div>
+    </div>
+    <div class="glyph-group">
+      <h3 class="glyph-heading">NUMBERS</h3>
+      <div class="glyph-row"><span class="glyph">0</span><span class="glyph">1</span><span class="glyph">2</span><span class="glyph">3</span><span class="glyph">4</span><span class="glyph">5</span><span class="glyph">6</span><span class="glyph">7</span><span class="glyph">8</span><span class="glyph">9</span></div>
+    </div>
+    <div class="glyph-group">
+      <h3 class="glyph-heading">PUNCTUATION</h3>
+      <div class="glyph-row punct"><span class="glyph">.</span><span class="glyph">,</span><span class="glyph">;</span><span class="glyph">:</span><span class="glyph">!</span><span class="glyph">¡</span><span class="glyph">?</span><span class="glyph">¿</span><span class="glyph">·</span><span class="glyph">‘</span><span class="glyph">’</span><span class="glyph">“</span><span class="glyph">”</span><span class="glyph">(</span><span class="glyph">)</span><span class="glyph">[</span><span class="glyph">]</span><span class="glyph">{</span><span class="glyph">}</span><span class="glyph">/</span></div>
     </div>
   </section>
 
