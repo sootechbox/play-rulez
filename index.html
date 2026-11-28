@@ -877,6 +877,7 @@
     </svg>
     <img class="viz-visual" src="assets/images/sound-1-dcs.png" alt="Play-Rulez 사운드 디자인 1 (DCS)" loading="lazy" />
     <img class="viz-visual" src="assets/images/sound-2-tts.png" alt="Play-Rulez 사운드 디자인 2 (TTS)" loading="lazy" style="margin-top: 10px;" />
+    <video class="viz-visual sound-video" src="assets/video/sound-playback.mp4" muted playsinline loop controls preload="metadata" style="margin-top: 10px;" aria-label="Play-Rulez 사운드 재생 영상"></video>
   </section>
 
 
@@ -1034,6 +1035,18 @@ The eighth step is a "line marking," where the distance and direction of the pie
     window.scrollTo({ top: 0, behavior: 'instant' });
     location.href = location.pathname + location.search;
   });
+
+  // Sound video: plays (muted, as browsers require for autoplay) when it scrolls into view, pauses when it leaves
+  (function () {
+    const v = document.querySelector('.sound-video');
+    if (!v || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      });
+    }, { threshold: 0.5 }).observe(v);
+  })();
 
   document.getElementById('toTopBtn').addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
