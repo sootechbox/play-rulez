@@ -406,7 +406,18 @@
   }
 
   /* 70% of the screen width, flush against the browser's left edge */
-  .viz-visual.bleed-left {
+  /* image + caption 8px below; the caption lines up with the text column */
+  .viz-figure { margin: 0; }
+  .viz-figure figcaption {
+    margin-top: 8px;
+    padding-left: max(var(--side-margin), calc((100vw - var(--content-max)) / 2 + var(--side-margin)));
+    font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .viz-visual.bleed-left, .viz-figure.bleed-left {
     width: 70vw;
     max-width: none;
     align-self: flex-start;
@@ -766,7 +777,10 @@
       <path d="M0 1.00012L1723 0.999971" stroke-width="2" stroke="black"/>
     </svg>
     <img class="viz-visual" src="assets/images/graphic-design.png" alt="Play-Rulez 그래픽 디자인 작업" />
-    <img class="viz-visual bleed-left" src="assets/images/graphic-line-1.png" alt="Play-Rulez 그래픽 선 실험 1" loading="lazy" style="margin-top: 10px;" />
+    <figure class="viz-figure bleed-left" style="margin-top: 10px;">
+      <img class="viz-visual" src="assets/images/graphic-line-1.png" alt="Play-Rulez 그래픽 선 실험 1" loading="lazy" />
+      <figcaption>체스1의 선 실험 그래픽</figcaption>
+    </figure>
   </section>
 
   <section id="type-design" class="specimen-section page type-section">
