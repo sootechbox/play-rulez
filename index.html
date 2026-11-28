@@ -877,7 +877,7 @@
     </svg>
     <img class="viz-visual" src="assets/images/sound-1-dcs.png" alt="Play-Rulez 사운드 디자인 1 (DCS)" loading="lazy" />
     <img class="viz-visual" src="assets/images/sound-2-tts.png" alt="Play-Rulez 사운드 디자인 2 (TTS)" loading="lazy" style="margin-top: 10px;" />
-    <video class="viz-visual sound-video" src="assets/video/sound-playback.mp4?v=2" muted playsinline loop controls preload="metadata" style="margin-top: 10px;" aria-label="Play-Rulez 사운드 재생 영상"></video>
+    <video class="viz-visual sound-video" src="assets/video/sound-playback.mp4?v=2" playsinline loop controls preload="metadata" style="margin-top: 10px;" aria-label="Play-Rulez 사운드 재생 영상"></video>
   </section>
 
 
@@ -1036,15 +1036,35 @@ The eighth step is a "line marking," where the distance and direction of the pie
     location.href = location.pathname + location.search;
   });
 
-  // Sound video: plays (muted, as browsers require for autoplay) when it scrolls into view, pauses when it leaves
+  // Sound video: plays with sound when it scrolls into view, pauses when it leaves.
+  // Browsers refuse sound before the visitor has clicked/tapped/pressed a key on the page;
+  // then it plays muted and the sound turns on at the visitor's first interaction.
+  // If the visitor mutes it with the controls, it stays muted.
   (function () {
     const v = document.querySelector('.sound-video');
     if (!v || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
+    let wantSound = true;
+    let selfChange = false;
+    const setMuted = (m) => { if (v.muted !== m) { selfChange = true; v.muted = m; } };
+    v.addEventListener('volumechange', () => {
+      if (selfChange) { selfChange = false; return; }
+      wantSound = !v.muted;   // the visitor used the mute button
+    });
+    const EVENTS = ['pointerdown', 'keydown', 'touchstart'];
+    function onFirstInteraction() {
+      EVENTS.forEach((t) => window.removeEventListener(t, onFirstInteraction, true));
+      if (wantSound) setMuted(false);
+    }
+    function start() {
+      setMuted(!wantSound);
+      v.play().catch(() => {
+        setMuted(true);
+        v.play().catch(() => {});
+        EVENTS.forEach((t) => window.addEventListener(t, onFirstInteraction, true));
       });
+    }
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) start(); else v.pause(); });
     }, { threshold: 0.5 }).observe(v);
   })();
 
