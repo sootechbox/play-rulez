@@ -20,6 +20,14 @@
   }
 
   @font-face {
+    font-family: 'ITC Avant Garde Book';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/ITCAvantGardeStd-Bk.otf') format('opentype');
+  }
+
+  @font-face {
     font-family: 'Chart-play';
     font-style: normal;
     font-weight: 400;
@@ -577,10 +585,12 @@
 
   .site-footer p {
     margin: 0;
-    font-family: 'ITC Avant Garde', 'Pretendard', sans-serif;
+    font-family: 'ITC Avant Garde Book', 'Pretendard', sans-serif;
     font-size: 13px;
     line-height: 1.6;
-    color: var(--muted);
+    color: #000;
+    /* 0.3pt outline */
+    -webkit-text-stroke: 0.4px #000;
   }
 
   /* full-bleed bar at the very bottom of the page, stretched like .top-bar */
