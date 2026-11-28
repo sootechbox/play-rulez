@@ -392,6 +392,14 @@
     display: block;
   }
 
+  /* 70% of the screen width, flush against the browser's left edge */
+  .viz-visual.bleed-left {
+    width: 70vw;
+    max-width: none;
+    align-self: flex-start;
+    margin-left: calc(50% - 50vw);
+  }
+
   .research-copy {
     font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
     font-weight: 400;
@@ -793,7 +801,7 @@
   </section>
 
   <section class="research-section page font-preview-section">
-    <img class="viz-visual" src="assets/images/font-preview-1.png" alt="Play-Rulez 폰트 미리보기 1" loading="lazy" />
+    <img class="viz-visual bleed-left" src="assets/images/font-preview-1.png" alt="Play-Rulez 폰트 미리보기 1" loading="lazy" />
     <img class="viz-visual" src="assets/images/font-preview-2.png" alt="Play-Rulez 폰트 미리보기 2" loading="lazy" style="margin-top: 10px;" />
   </section>
 
