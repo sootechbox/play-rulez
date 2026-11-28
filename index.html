@@ -400,8 +400,12 @@
     margin-left: calc(50% - 50vw);
   }
 
+  /* three images in one row, 20px apart, equal widths */
+  .preview-row { display: flex; gap: 20px; }
+  .preview-row img { flex: 1 1 0; min-width: 0; height: auto; display: block; }
+
   /* 70% of the screen width, flush against the browser's right edge */
-  .viz-visual.bleed-right {
+  .viz-visual.bleed-right, .preview-row.bleed-right {
     width: 70vw;
     max-width: none;
     align-self: flex-end;
@@ -811,7 +815,11 @@
   <section class="research-section page font-preview-section">
     <img class="viz-visual bleed-left" src="assets/images/font-preview-1.png" alt="Play-Rulez 폰트 미리보기 1" loading="lazy" />
     <img class="viz-visual bleed-left" src="assets/images/font-preview-2.png" alt="Play-Rulez 폰트 미리보기 2" loading="lazy" style="margin-top: 10px;" />
-    <img class="viz-visual bleed-right" src="assets/images/font-preview-3.png" alt="Play-Rulez 폰트 미리보기 3" loading="lazy" style="margin-top: 10px;" />
+    <div class="preview-row bleed-right" style="margin-top: 10px;">
+      <img src="assets/images/font-preview-3.png?v=2" alt="Play-Rulez 폰트 미리보기 3" loading="lazy" />
+      <img src="assets/images/font-preview-4.png?v=2" alt="Play-Rulez 폰트 미리보기 4" loading="lazy" />
+      <img src="assets/images/font-preview-5.png?v=2" alt="Play-Rulez 폰트 미리보기 5" loading="lazy" />
+    </div>
   </section>
 
 
