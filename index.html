@@ -102,6 +102,8 @@
     gap: 24px;
   }
 
+  a.site-title { color: inherit; text-decoration: none; cursor: pointer; }
+
   .site-title {
     font-family: 'ITC Avant Garde', 'Pretendard', sans-serif;
     font-size: 40px;
@@ -718,7 +720,7 @@
 
 <header class="site-header">
   <div class="site-header-inner">
-    <div class="site-title">PLAY-RULEZ</div>
+    <a class="site-title" id="siteTitle" href="./" aria-label="Play-Rulez 처음으로 (새로고침)">PLAY-RULEZ</a>
     <nav class="site-nav">
       <a href="#graphic-design"><span class="nav-penelope">GRAPHIC DESIGN</span></a>
       <a href="#type-design"><span class="nav-penelope">TYPE DESIGN</span></a>
@@ -990,6 +992,14 @@ The eighth step is a "line marking," where the distance and direction of the pie
   measureWindow();
   applySize(DEFAULT_SIZE);
   document.fonts.ready.then(() => { measureWindow(); applySize(slider.value); });
+
+  // Title: reload the page and start at the very top (drops any #section in the URL)
+  document.getElementById('siteTitle').addEventListener('click', (e) => {
+    e.preventDefault();
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    location.href = location.pathname + location.search;
+  });
 
   document.getElementById('toTopBtn').addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
