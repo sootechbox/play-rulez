@@ -417,6 +417,12 @@
     color: #ababab;
   }
 
+  /* 70% of the text column, left edge on the column like the image above; scales with it */
+  .viz-figure.col-left {
+    width: 70%;
+    align-self: flex-start;
+  }
+
   .viz-visual.bleed-left, .viz-figure.bleed-left {
     width: 70vw;
     max-width: none;
@@ -781,7 +787,7 @@
       <path d="M0 1.00012L1723 0.999971" stroke-width="2" stroke="black"/>
     </svg>
     <img class="viz-visual" src="assets/images/graphic-design.png" alt="Play-Rulez 그래픽 디자인 작업" />
-    <figure class="viz-figure bleed-left" style="margin-top: 10px;">
+    <figure class="viz-figure col-left" style="margin-top: 10px;">
       <img class="viz-visual" src="assets/images/graphic-line-1.png" alt="Play-Rulez 그래픽 선 실험 1" loading="lazy" />
       <figcaption>체스1의 선 실험 그래픽</figcaption>
     </figure>
