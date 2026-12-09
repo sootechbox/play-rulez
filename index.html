@@ -64,6 +64,8 @@
 
   /* clip (not hidden): hidden on html+body makes body its own scroll box → double scrollbar */
   html { overflow-x: clip; }
+  /* no rubber-band bounce past the top/bottom edge, so no white strip shows under the footer bar */
+  html, body { overscroll-behavior-y: none; }
 
   body {
     background: var(--bg);
