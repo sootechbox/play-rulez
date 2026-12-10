@@ -428,6 +428,14 @@
   }
 
   /* 70% of the text column, right edge on the column like the images above; scales with it */
+  /* blank poster slots (A-series ratio), sizes/positions as % of the text column from the layout reference */
+  .poster-grid { display: flex; align-self: stretch; }
+  .poster-grid.grid-4 { gap: 1.74%; }
+  .poster-grid.grid-4 .poster-slot { width: 16.85%; }
+  .poster-grid.grid-3 { gap: 3.05%; padding-left: 10.3%; }
+  .poster-grid.grid-3 .poster-slot { width: 24.75%; }
+  .poster-slot { aspect-ratio: 1 / 1.414; background: #ededed; flex: none; }
+
   .preview-row.col-right {
     width: 70%;
     align-self: flex-end;
@@ -815,6 +823,29 @@
         <img class="viz-visual" src="assets/images/graphic-poster-3.png" alt="Play-Rulez 그래픽 포스터 3" loading="lazy" />
         <figcaption>칸 쪼개기 그래픽과 타임테이블 그래픽, 원형 분포도 그래픽을 활용한 포스터</figcaption>
       </figure>
+    </div>
+    <!-- blank poster slots, laid out from 포스터 배치 참고 이미지.jpg -->
+    <div class="poster-grid grid-4" style="margin-top: calc(8.85% - 18px);" aria-hidden="true">
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+    </div>
+    <div class="poster-grid grid-3" style="margin-top: calc(11.85% - 18px);" aria-hidden="true">
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+    </div>
+    <div class="poster-grid grid-3" style="margin-top: calc(4.05% - 18px);" aria-hidden="true">
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+    </div>
+    <div class="poster-grid grid-4" style="margin-top: calc(12.2% - 18px);" aria-hidden="true">
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
+      <div class="poster-slot"></div>
     </div>
   </section>
 
