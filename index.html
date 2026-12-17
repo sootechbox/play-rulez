@@ -436,6 +436,15 @@
   .poster-grid.grid-3 .poster-slot { width: 24.75%; }
   .poster-slot { aspect-ratio: 1 / 1.414; background: #ededed; flex: none; }
 
+  /* edge to edge: no side margins, full window width */
+  .viz-visual.full-bleed {
+    width: 100vw;
+    max-width: none;
+    align-self: center;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+
   .preview-row.col-right {
     width: 70%;
     align-self: flex-end;
@@ -817,7 +826,7 @@
       </g>
       <path d="M0 1.00012L1723 0.999971" stroke-width="2" stroke="black"/>
     </svg>
-    <img class="viz-visual" src="assets/images/graphic-design.png" alt="Play-Rulez 그래픽 디자인 작업" />
+    <img class="viz-visual full-bleed" src="assets/images/graphic-design.png" alt="Play-Rulez 그래픽 디자인 작업" />
     <figure class="viz-figure col-left" style="margin-top: 10px;">
       <img class="viz-visual" src="assets/images/graphic-line-1.png" alt="Play-Rulez 그래픽 선 실험 1" loading="lazy" />
     </figure>
