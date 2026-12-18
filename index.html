@@ -693,6 +693,8 @@
   .glyph-section { padding-top: 70px; padding-bottom: 40px; }
   .glyph-group { --box: clamp(30px, 4.6vw, 82px); --gap: calc(var(--box) * 0.11); }
   .glyph-group + .glyph-group { margin-top: 90px; }
+  /* LETTERS -> NUMBERS only: 10px tighter */
+  .glyph-group:nth-of-type(2) { margin-top: 80px; }
   .glyph-heading {
     margin: 0 0 40px;
     text-align: center;
