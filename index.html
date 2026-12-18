@@ -447,6 +447,8 @@
 
   /* sound work block: score image, then title (left) + paragraphs (right), as in 사운드_1dcs.png */
   .sound-intro { margin: 12px 0 0; }
+  .sound-cover { margin-top: 12px; }
+  .sound-cover + .sound-intro { margin-top: 2px; } /* + 18px .page gap = 20px under the cover */
   .sound-intro + .sound-work { margin-top: 60px; }
   .sound-work { display: flex; flex-direction: column; }
   .sound-work-text {
@@ -936,6 +938,7 @@
       <path d="M0 1L1723 0.999849" stroke-width="2" stroke="black"/>
     </svg>
     <!-- DotChart Sound: graphic score, then title + two paragraphs (laid out from 사운드_1dcs.png) -->
+    <img class="viz-visual sound-cover" src="assets/images/sound-playlist-cover.png" alt="Play-Rulez 사운드 플레이리스트 표지" loading="lazy" />
     <p class="section-body sound-intro">≪Play-Rulez≫는 놀이 행위의 데이터를 활용한 그래픽 실험 프로젝트이다. 놀이의 규칙과 우연성, 선택, 상호작용 등의 요소를 시각화 규칙으로 활용하여 그래픽을 제작한다. 동명의 Play-Rulez 사운드 프로젝트는 이 과정에서 만들어진 그래픽 형태를 기반으로 제작한 실험적인 사운드이며, 만들어진 그래픽 형태를 그래픽 악보로 해석하여 사운드를 제작한다. 이를 통해 놀이와 창조적 본능 사이의 관계를 탐구하고 익숙한 놀이가 새로운 매체로 재해석되는 경험을 하게 한다.</p>
     <div class="sound-work">
       <img class="viz-visual" src="assets/images/sound-dcs-score.png" alt="DotChart Sound 그래픽 악보" loading="lazy" />
