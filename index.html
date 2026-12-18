@@ -452,6 +452,7 @@
   .sound-intro + .sound-work { margin-top: 60px; }
   .sound-work { display: flex; flex-direction: column; }
   .sound-work + .sound-work { margin-top: 160px; }
+  .sound-work + .sound-work.sound-work-tts { margin-top: 130px; } /* DotChart → TimeTable: 30px tighter */
   .sound-work-text {
     display: flex;
     align-items: flex-start;
@@ -957,7 +958,7 @@
       </div>
     </div>
     <!-- TimeTable Sound: graphic score, then title + two paragraphs (laid out from sound-2-tts.png) -->
-    <div class="sound-work">
+    <div class="sound-work sound-work-tts">
       <img class="viz-visual" src="assets/images/sound-tts-score.png" alt="TimeTable Sound 그래픽 악보" loading="lazy" />
       <div class="sound-work-text">
         <div class="sound-work-head"><h3 class="sound-work-title">TimeTable Sound</h3></div>
