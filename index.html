@@ -449,6 +449,7 @@
   /* edge to edge: no side margins, full window width */
   /* docubook inner pages: full-width slideshow that rolls by itself and loops */
   .docu-slider {
+    position: relative;
     width: 100vw;
     align-self: center;
     margin-left: calc(50% - 50vw);
@@ -457,17 +458,32 @@
   .docu-window { overflow: hidden; touch-action: pan-y; background: #ececec; }
   .docu-track { display: flex; will-change: transform; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
   .docu-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  /* sits over the bottom of the picture; white, and only shown while the mouse is over that area.
+     the soft dark fade keeps white readable on the light pages */
   .docu-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24%;
+    min-height: 110px;
+    box-sizing: border-box;
+    padding-bottom: 22px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end;
     gap: 20px;
-    margin-top: 14px;
     font-family: 'ITC Avant Garde', sans-serif;
     font-size: 16px;
-    line-height: 1;
-    color: var(--ink);
+    line-height: 36px;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0));
+    opacity: 0;
+    transition: opacity 0.25s ease;
   }
+  .docu-controls:hover, .docu-controls:has(:focus-visible) { opacity: 1; }
+  /* touch screens have no hover: swiping turns the pages there */
+  @media (hover: none) { .docu-controls { pointer-events: none; } }
   .docu-controls button {
     width: 36px;
     height: 36px;
@@ -1341,8 +1357,8 @@ The eighth step is a "line marking," where the distance and direction of the pie
     });
     // swipe on touch screens
     let x0 = null;
-    win.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-    win.addEventListener('touchend', e => {
+    root.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    root.addEventListener('touchend', e => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
       x0 = null;
