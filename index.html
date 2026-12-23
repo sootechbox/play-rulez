@@ -447,16 +447,17 @@
   .poster-slot { aspect-ratio: 1 / 1.414; background: #ededed; flex: none; }
 
   /* edge to edge: no side margins, full window width */
-  /* docubook: the cover's background colour runs up behind the label to its line, edge to edge */
+  /* docubook: the cover's background colour runs up behind the label and through the gap
+     to the graphic design image, edge to edge */
   .docubook-section { position: relative; isolation: isolate; }
   .docubook-section::before {
     content: '';
     position: absolute;
     z-index: -1;
-    top: 1px;
+    top: -64px; /* the 64px bottom padding of the graphic design section */
     left: calc(50% - 50vw);
     width: 100vw;
-    height: 160px; /* the lower part sits hidden behind the cover */
+    height: 224px; /* the lower part sits hidden behind the cover */
     background: #EAEBED;
   }
 
