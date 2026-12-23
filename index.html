@@ -447,6 +447,41 @@
   .poster-slot { aspect-ratio: 1 / 1.414; background: #ededed; flex: none; }
 
   /* edge to edge: no side margins, full window width */
+  /* docubook inner pages: full-width slideshow that rolls by itself and loops */
+  .docu-slider {
+    width: 100vw;
+    align-self: center;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+  .docu-window { overflow: hidden; touch-action: pan-y; background: #ececec; }
+  .docu-track { display: flex; will-change: transform; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+  .docu-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .docu-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 14px;
+    font-family: 'ITC Avant Garde', sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .docu-controls button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .docu-controls svg { width: 18px; height: 18px; display: block; }
+  .docu-count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+
   .viz-visual.full-bleed {
     width: 100vw;
     max-width: none;
@@ -884,6 +919,36 @@
       <path d="M0 1.00024L1723 1.00009" stroke-width="2" stroke="black"/>
     </svg>
     <img class="viz-visual full-bleed" src="assets/images/docubook-cover.png" alt="Play-Rulez 도큐북 표지" loading="lazy" />
+    <div class="docu-slider" id="docuSlider" role="group" aria-roledescription="carousel" aria-label="도큐북 내지">
+      <div class="docu-window">
+        <div class="docu-track">
+          <img src="assets/images/docubook/page-01.jpg" alt="Play-Rulez 도큐북 내지 1" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-02.jpg" alt="Play-Rulez 도큐북 내지 2" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-03.jpg" alt="Play-Rulez 도큐북 내지 3" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-04.jpg" alt="Play-Rulez 도큐북 내지 4" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-05.jpg" alt="Play-Rulez 도큐북 내지 5" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-06.jpg" alt="Play-Rulez 도큐북 내지 6" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-07.jpg" alt="Play-Rulez 도큐북 내지 7" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-08.jpg" alt="Play-Rulez 도큐북 내지 8" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-09.jpg" alt="Play-Rulez 도큐북 내지 9" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-10.jpg" alt="Play-Rulez 도큐북 내지 10" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-11.jpg" alt="Play-Rulez 도큐북 내지 11" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-12.jpg" alt="Play-Rulez 도큐북 내지 12" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-13.jpg" alt="Play-Rulez 도큐북 내지 13" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-14.jpg" alt="Play-Rulez 도큐북 내지 14" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-15.jpg" alt="Play-Rulez 도큐북 내지 15" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-16.jpg" alt="Play-Rulez 도큐북 내지 16" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-17.jpg" alt="Play-Rulez 도큐북 내지 17" loading="lazy" decoding="async" draggable="false" />
+          <img src="assets/images/docubook/page-18.jpg" alt="Play-Rulez 도큐북 내지 18" loading="lazy" decoding="async" draggable="false" />
+        </div>
+      </div>
+      <div class="docu-controls">
+        <button type="button" data-act="prev" aria-label="이전 내지"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L5 9l7 7"/></svg></button>
+        <span class="docu-count">1 / 18</span>
+        <button type="button" data-act="next" aria-label="다음 내지"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2l7 7-7 7"/></svg></button>
+        <button type="button" data-act="toggle" aria-label="자동 넘김 멈추기"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M4 2h3v14H4zM11 2h3v14h-3z"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <section id="type-design" class="specimen-section page type-section">
@@ -1216,5 +1281,84 @@ The eighth step is a "line marking," where the distance and direction of the pie
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fill, 150); });
   })();
 </script>
+<script>
+  // docubook slideshow: next page every 3.5s, loops 18 -> 1 without rewinding
+  (() => {
+    const root = document.getElementById('docuSlider');
+    const win = root.querySelector('.docu-window'), track = root.querySelector('.docu-track');
+    const count = root.querySelector('.docu-count'), toggle = root.querySelector('[data-act="toggle"]');
+    const pages = [...track.children], N = pages.length, DELAY = 3500;
+    // a copy of the first page after the last, and of the last before the first
+    const tail = pages[0].cloneNode(), head = pages[N - 1].cloneNode();
+    [head, tail].forEach(c => { c.alt = ''; c.setAttribute('aria-hidden', 'true'); });
+    track.append(tail); track.prepend(head);
+    const all = [...track.children];          // position 1..N = real pages
+    const ICON = { pause: 'M4 2h3v14H4zM11 2h3v14h-3z', play: 'M4 2l11 7-11 7z' };
+    let pos = 1, moving = false, visible = false, timer = 0, settle = 0;
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const place = animate => {
+      track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translateX(${-100 * pos}%)`;
+      if (!animate) track.offsetWidth;        // apply the jump before the next move
+    };
+    const preload = () => [pos - 1, pos, pos + 1, pos + 2].forEach(i => { if (all[i]) all[i].loading = 'eager'; });
+    const done = () => {
+      clearTimeout(settle);
+      if (!moving) return;
+      moving = false;
+      if (pos === N + 1) { pos = 1; place(false); }
+      if (pos === 0) { pos = N; place(false); }
+      preload();
+    };
+    const go = step => {
+      if (moving) { place(false); done(); }   // a quick second click finishes the current move first
+      moving = true;
+      pos += step;
+      count.textContent = `${(pos - 1 + N) % N + 1} / ${N}`;
+      place(true);
+      settle = setTimeout(done, 1000);        // in case transitionend never fires
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (playing && visible) timer = setTimeout(() => {
+        // wait for the next page to load rather than sliding to a blank one
+        if (all[pos + 1].complete) go(1); else schedule();
+      }, DELAY);
+    };
+    const showState = () => {
+      toggle.querySelector('path').setAttribute('d', playing ? ICON.pause : ICON.play);
+      toggle.setAttribute('aria-label', playing ? '자동 넘김 멈추기' : '자동 넘김 시작');
+    };
+
+    track.addEventListener('transitionend', e => { if (e.target === track) done(); });
+    root.querySelector('.docu-controls').addEventListener('click', e => {
+      const act = e.target.closest('button')?.dataset.act;
+      if (act === 'prev') go(-1);
+      if (act === 'next') go(1);
+      if (act === 'toggle') { playing = !playing; showState(); schedule(); }
+    });
+    // swipe on touch screens
+    let x0 = null;
+    win.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    win.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > win.clientWidth * 0.08) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    // roll only while the slideshow is on screen
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) preload();
+      schedule();
+    }, { threshold: 0.2 }).observe(win);
+
+    place(false);
+    showState();
+  })();
+</script>
+
 </body>
 </html>
