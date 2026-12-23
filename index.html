@@ -447,6 +447,19 @@
   .poster-slot { aspect-ratio: 1 / 1.414; background: #ededed; flex: none; }
 
   /* edge to edge: no side margins, full window width */
+  /* docubook: the cover's background colour runs up behind the label to its line, edge to edge */
+  .docubook-section { position: relative; isolation: isolate; }
+  .docubook-section::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 1px;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 160px; /* the lower part sits hidden behind the cover */
+    background: #EAEBED;
+  }
+
   /* docubook inner pages: full-width slideshow that rolls by itself and loops */
   .docu-slider {
     position: relative;
