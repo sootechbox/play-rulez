@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- phones and tablets lay the page out at a 1440px desktop width and scale it to fit, so they match the web version -->
+<meta name="viewport" content="width=1440" />
 <title>Play-Rulez</title>
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
@@ -11,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
 <style>
+  /* keep phones from enlarging text on their own, which would break the desktop proportions */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
   @font-face {
     font-family: 'ITC Avant Garde';
     font-style: normal;
